@@ -1,0 +1,16 @@
+<!-- Decoders for the DLP lab's two log sources. -->
+
+<!-- The model's alert feed: one JSON object per line (connector.py / api.py).
+     Wazuh's built-in json decoder already parses JSON lines; this names the
+     fields we reference in local_rules.xml so rules can match on them. -->
+<decoder name="dlp-model-alert">
+  <prematch>"source":"dlp-model"</prematch>
+  <plugin_decoder>JSON_Decoder</plugin_decoder>
+</decoder>
+
+<!-- Nextcloud audit log is also JSON per line (admin_audit app). The parent
+     decoder tags those lines so the rules below only fire on Nextcloud events. -->
+<decoder name="nextcloud-audit">
+  <prematch>"app":"admin_audit"</prematch>
+  <plugin_decoder>JSON_Decoder</plugin_decoder>
+</decoder>

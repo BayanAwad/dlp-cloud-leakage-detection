@@ -1,0 +1,18 @@
+# One network gateway of the test lab. Requests sent to this gateway's port on the PC
+# reach Nextcloud from the gateway's own address (an office or an internet address),
+# so the access log and a flow sensor see a real source and destination.
+# No X-Forwarded-For header is added: Nextcloud records the gateway's address itself.
+server {
+    listen 80;
+    client_max_body_size 512m;
+    absolute_redirect off;                             # relative redirects: the client stays on its gateway port
+    location / {
+        proxy_pass http://${NC_UPSTREAM};
+        proxy_set_header Host localhost:8080;          # the cloud's own name, as in its share links
+        proxy_redirect http://localhost:8080/ /;       # keep redirects (e.g. link downloads) on this gateway
+        proxy_http_version 1.1;
+        proxy_request_buffering off;
+        proxy_buffering off;
+        proxy_read_timeout 300s;
+    }
+}

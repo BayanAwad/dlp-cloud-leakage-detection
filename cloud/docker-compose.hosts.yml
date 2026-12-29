@@ -1,0 +1,89 @@
+# Employee computers and the outside web sites (stage 5). Start together with the lab:
+#   docker compose -f docker-compose.yml -f docker-compose.hosts.yml up -d --build
+# Design and fixed rules: hosts/DESIGN.md
+x-pc: &pc
+  build: ./hosts
+  image: dlp-cloud-pc
+  restart: unless-stopped
+  volumes: [./nc.py:/opt/lab/nc.py:ro, ./logs/hosts:/hostlogs]
+
+services:
+  web-proxy:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    volumes: [./gateway/web-proxy.conf:/etc/nginx/conf.d/default.conf:ro, ./logs/webproxy:/weblogs]
+    networks:
+      office: {ipv4_address: 10.10.0.20}
+      internet: {ipv4_address: 203.0.113.20}
+
+  site-partner:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    volumes: [./gateway/outside-site.conf:/etc/nginx/conf.d/default.conf:ro]
+    networks: {internet: {ipv4_address: 203.0.113.41}}
+
+  site-fileshare:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    volumes: [./gateway/outside-site.conf:/etc/nginx/conf.d/default.conf:ro]
+    networks: {internet: {ipv4_address: 203.0.113.42}}
+
+  pc-intern-01:
+    <<: *pc
+    hostname: pc-intern-01
+    environment: {PC_NAME: pc-intern-01}
+    networks: {office: {ipv4_address: 10.10.0.101}}
+
+  pc-intern-02:
+    <<: *pc
+    hostname: pc-intern-02
+    environment: {PC_NAME: pc-intern-02}
+    networks: {office: {ipv4_address: 10.10.0.102}}
+
+  pc-staff-01:
+    <<: *pc
+    hostname: pc-staff-01
+    environment: {PC_NAME: pc-staff-01}
+    networks: {office: {ipv4_address: 10.10.0.103}}
+
+  pc-staff-02:
+    <<: *pc
+    hostname: pc-staff-02
+    environment: {PC_NAME: pc-staff-02}
+    networks: {office: {ipv4_address: 10.10.0.104}}
+
+  pc-manager-01:
+    <<: *pc
+    hostname: pc-manager-01
+    environment: {PC_NAME: pc-manager-01}
+    networks: {office: {ipv4_address: 10.10.0.105}}
+
+  pc-manager-02:
+    <<: *pc
+    hostname: pc-manager-02
+    environment: {PC_NAME: pc-manager-02}
+    networks: {office: {ipv4_address: 10.10.0.106}}
+
+  pc-senior-manager-01:
+    <<: *pc
+    hostname: pc-senior-manager-01
+    environment: {PC_NAME: pc-senior-manager-01}
+    networks: {office: {ipv4_address: 10.10.0.107}}
+
+  pc-senior-manager-02:
+    <<: *pc
+    hostname: pc-senior-manager-02
+    environment: {PC_NAME: pc-senior-manager-02}
+    networks: {office: {ipv4_address: 10.10.0.108}}
+
+  pc-lead-technician-01:
+    <<: *pc
+    hostname: pc-lead-technician-01
+    environment: {PC_NAME: pc-lead-technician-01}
+    networks: {office: {ipv4_address: 10.10.0.109}}
+
+  pc-lead-technician-02:
+    <<: *pc
+    hostname: pc-lead-technician-02
+    environment: {PC_NAME: pc-lead-technician-02}
+    networks: {office: {ipv4_address: 10.10.0.110}}

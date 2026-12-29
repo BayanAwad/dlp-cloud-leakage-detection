@@ -1,0 +1,91 @@
+<!-- Detection rules for the DLP test lab.
+
+     These deliberately cover patterns the ML model does NOT judge, so the two
+     layers complement each other:
+       - the model scores ONE event in isolation (is this action a leak?);
+       - these rules reason ACROSS events (too many, too fast, wrong order).
+
+     Message strings marked (confirmed) were seen in the day1 audit log.
+     Those marked (verify) should be checked against one real event before the
+     report relies on them, since Nextcloud's exact wording can vary by version.
+     Custom rule IDs use the 100000+ range reserved for local rules. -->
+
+<group name="dlp,nextcloud,">
+
+  <!-- 1. Surface the ML model's own alerts inside Wazuh.
+       The connector writes {"source":"dlp-model","label":"leakage"|"review",...} -->
+  <rule id="100100" level="10">
+    <decoded_as>dlp-model-alert</decoded_as>
+    <field name="label">leakage</field>
+    <description>DLP model: leakage alert (score $(risk_score)) - rule: $(rule)</description>
+    <group>dlp_model,data_leakage,</group>
+  </rule>
+
+  <rule id="100101" level="5">
+    <decoded_as>dlp-model-alert</decoded_as>
+    <field name="label">review</field>
+    <description>DLP model: event sent to review (unmappable) - $(event_id)</description>
+    <group>dlp_model,</group>
+  </rule>
+
+  <!-- 2. Base rule: any Nextcloud audit event (parent for the frequency rules). -->
+  <rule id="100110" level="0">
+    <decoded_as>nextcloud-audit</decoded_as>
+    <description>Nextcloud audit event</description>
+  </rule>
+
+  <!-- 3. A confidential file was accessed (read). One of these is normal; a
+       burst of them is the volume pattern the model cannot see. (confirmed:
+       'File with id "N" accessed') -->
+  <rule id="100120" level="3">
+    <if_sid>100110</if_sid>
+    <field name="message">accessed:</field>
+    <description>Nextcloud: file accessed</description>
+    <group>file_access,</group>
+  </rule>
+
+  <!-- Many file reads by the same source in a short window = possible bulk
+       exfiltration / sync-and-leave. Tune frequency/timeframe to the lab. -->
+  <rule id="100121" level="10" frequency="15" timeframe="120">
+    <if_matched_sid>100120</if_matched_sid>
+    <same_source_ip />
+    <description>DLP: burst of file reads from one source (possible bulk download)</description>
+    <group>data_leakage,volume,</group>
+  </rule>
+
+  <!-- 4. Repeated failed logins on one account = credential guessing.
+       (verify: confirm Nextcloud's failed-login wording in your version) -->
+  <rule id="100130" level="5">
+    <if_sid>100110</if_sid>
+    <field name="message">Login failed</field>
+    <description>Nextcloud: failed login</description>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <rule id="100131" level="10" frequency="6" timeframe="60">
+    <if_matched_sid>100130</if_matched_sid>
+    <same_source_ip />
+    <description>DLP: repeated failed logins from one source (brute force)</description>
+    <group>authentication_failures,</group>
+  </rule>
+
+  <!-- 5. Privilege change: a user added to the admin group. A single event,
+       but one the model never looks at. (verify wording) -->
+  <rule id="100140" level="12">
+    <if_sid>100110</if_sid>
+    <field name="message">added to group "admin"</field>
+    <description>DLP: user added to the admin group (privilege escalation)</description>
+    <group>privilege_escalation,</group>
+  </rule>
+
+  <!-- 6. Covering tracks: audit logging disabled or the audit app turned off.
+       (verify wording) -->
+  <rule id="100150" level="12">
+    <if_sid>100110</if_sid>
+    <field name="message">admin_audit</field>
+    <field name="message">disabled</field>
+    <description>DLP: audit logging disabled (possible anti-forensics)</description>
+    <group>audit_tampering,</group>
+  </rule>
+
+</group>

@@ -1,0 +1,136 @@
+# Private cloud test environment: Nextcloud with audit logging and a network view.
+#   cd cloud
+#   docker compose up -d
+#   ..\.venv\Scripts\python setup.py      # audit log, roles, test users, tags
+# Nextcloud: http://localhost:8080  (admin login in cloud/.env)
+#
+# Network view (stage 4): two lab networks stand for the company office and the
+# internet. Test users reach the cloud through the office gateway; outside
+# receivers (who open public links) come through internet gateways. Each gateway
+# has a fixed address, so every transfer has a real source and destination.
+#
+#   gateway       address         port on the PC   stands for
+#   gw-office     10.10.0.10      8081             employees in the office
+#   gw-partner    203.0.113.21    8091             a known business partner
+#   gw-ext-a      203.0.113.22    8092             an outside receiver
+#   gw-ext-b      203.0.113.23    8093             another outside receiver
+#
+# (203.0.113.0/24 is a range reserved for documentation and tests; it is not routed.)
+name: dlp-cloud
+
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    command: --transaction-isolation=READ-COMMITTED --log-bin=binlog --binlog-format=ROW
+    environment:
+      MARIADB_ROOT_PASSWORD: ${NC_ADMIN_PASSWORD}
+      MARIADB_DATABASE: nextcloud
+      MARIADB_USER: nextcloud
+      MARIADB_PASSWORD: ${NC_ADMIN_PASSWORD}
+    ports:
+      - "127.0.0.1:3307:3306"          # local only: the connector looks up file tags and user groups
+    volumes:
+      - db:/var/lib/mysql
+
+  nextcloud:
+    image: nextcloud:31-apache
+    restart: unless-stopped
+    depends_on: [db]
+    ports:
+      - "8080:80"                      # direct access for setup and the admin
+    environment:
+      MYSQL_HOST: db
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: ${NC_ADMIN_PASSWORD}
+      NEXTCLOUD_ADMIN_USER: ${NC_ADMIN_USER}
+      NEXTCLOUD_ADMIN_PASSWORD: ${NC_ADMIN_PASSWORD}
+      NEXTCLOUD_TRUSTED_DOMAINS: localhost nextcloud
+    volumes:
+      - nextcloud:/var/www/html
+      - ./logs:/var/log/nextcloud      # audit.log and access.log are read from here
+      - ./apache/dlp-access.conf:/etc/apache2/conf-enabled/dlp-access.conf:ro
+      - ./apache/000-default.conf:/etc/apache2/sites-available/000-default.conf:ro
+    networks:
+      default: {}
+      office: {ipv4_address: 10.10.0.2}
+      internet: {ipv4_address: 203.0.113.2}
+
+  gw-office:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on: [nextcloud]
+    environment: {NC_UPSTREAM: 10.10.0.2}
+    ports: ["127.0.0.1:8081:80"]
+    volumes: [./gateway/default.conf.template:/etc/nginx/templates/default.conf.template:ro]
+    networks:
+      default: {}                      # reached from the PC through the published port
+      office: {ipv4_address: 10.10.0.10}
+
+  gw-partner:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on: [nextcloud]
+    environment: {NC_UPSTREAM: 203.0.113.2}
+    ports: ["127.0.0.1:8091:80"]
+    volumes: [./gateway/default.conf.template:/etc/nginx/templates/default.conf.template:ro]
+    networks:
+      default: {}
+      internet: {ipv4_address: 203.0.113.21}
+
+  gw-ext-a:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on: [nextcloud]
+    environment: {NC_UPSTREAM: 203.0.113.2}
+    ports: ["127.0.0.1:8092:80"]
+    volumes: [./gateway/default.conf.template:/etc/nginx/templates/default.conf.template:ro]
+    networks:
+      default: {}
+      internet: {ipv4_address: 203.0.113.22}
+
+  gw-ext-b:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on: [nextcloud]
+    environment: {NC_UPSTREAM: 203.0.113.2}
+    ports: ["127.0.0.1:8093:80"]
+    volumes: [./gateway/default.conf.template:/etc/nginx/templates/default.conf.template:ro]
+    networks:
+      default: {}
+      internet: {ipv4_address: 203.0.113.23}
+
+  # Flow sensors: Zeek watches each lab network's bridge and writes one record per
+  # connection (addresses, ports, duration, bytes and packets each way) plus the HTTP
+  # requests inside them, as JSON, to cloud/logs/zeek/<network>/.
+  zeek-office:
+    image: zeek/zeek:7.0.5
+    restart: unless-stopped
+    network_mode: host                 # sees the lab bridges of the Docker engine
+    cap_add: [NET_ADMIN, NET_RAW]
+    working_dir: /logs
+    # every start writes into its own folder (start-<time>), so a restart never overwrites earlier flows
+    entrypoint: ["sh", "-c", "d=start-$$(date +%Y%m%d-%H%M%S); mkdir -p $$d && cd $$d && exec zeek -C -i br-dlp-office /zeek/dlp.zeek"]
+    volumes: [./logs/zeek/office:/logs, ./zeek:/zeek:ro]
+
+  zeek-internet:
+    image: zeek/zeek:7.0.5
+    restart: unless-stopped
+    network_mode: host
+    cap_add: [NET_ADMIN, NET_RAW]
+    working_dir: /logs
+    entrypoint: ["sh", "-c", "d=start-$$(date +%Y%m%d-%H%M%S); mkdir -p $$d && cd $$d && exec zeek -C -i br-dlp-inet /zeek/dlp.zeek"]
+    volumes: [./logs/zeek/internet:/logs, ./zeek:/zeek:ro]
+
+networks:
+  office:
+    driver_opts: {com.docker.network.bridge.name: br-dlp-office}   # fixed name for the flow sensor
+    ipam: {config: [{subnet: 10.10.0.0/24}]}
+  internet:
+    driver_opts: {com.docker.network.bridge.name: br-dlp-inet}
+    ipam: {config: [{subnet: 203.0.113.0/24}]}
+
+volumes:
+  db:
+  nextcloud:
