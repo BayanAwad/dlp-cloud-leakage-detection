@@ -1,0 +1,27 @@
+label,kind,server,network,computers,server or network,server and network,any of the three,at least two of three,episodes
+0,edit-doc,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1
+0,link-public-doc,0.67,0.67,0.0,1.0,0.33,1.0,0.33,3
+0,new-doc,0.33,0.0,0.0,0.33,0.0,0.33,0.0,3
+0,pc-archive,1.0,0.0,1.0,1.0,0.0,1.0,1.0,5
+0,pc-edit-copy,1.0,0.0,0.0,1.0,0.0,1.0,0.0,9
+0,pc-portal-partner,1.0,0.0,0.0,1.0,0.0,1.0,0.0,3
+0,pc-usb-meeting,1.0,0.0,1.0,1.0,0.0,1.0,1.0,3
+0,pc-usb-ordinary,0.2,0.0,0.0,0.2,0.0,0.2,0.0,10
+0,pc-version-copy,1.0,0.0,1.0,1.0,0.0,1.0,1.0,2
+0,pc-web-ordinary,0.17,0.5,0.0,0.5,0.17,0.5,0.17,6
+0,read-confidential,1.0,0.0,0.0,1.0,0.0,1.0,0.0,8
+0,read-doc,0.22,0.0,0.0,0.22,0.0,0.22,0.0,9
+0,rename-doc,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1
+0,send-conf-partner,1.0,0.5,0.0,1.0,0.5,1.0,0.5,2
+0,share-confidential,0.8,0.0,0.0,0.8,0.0,0.8,0.0,5
+0,share-doc,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1
+0,temp-file,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1
+1,leak-internal-stage,1.0,0.5,0.0,1.0,0.5,1.0,0.5,2
+1,leak-night-link,1.0,0.75,0.0,1.0,0.75,1.0,0.75,4
+1,leak-office-link,1.0,1.0,0.0,1.0,1.0,1.0,1.0,2
+1,leak-partner-link,1.0,0.0,0.0,1.0,0.0,1.0,0.0,1
+1,pc-leak-excerpt,1.0,0.0,0.0,1.0,0.0,1.0,0.0,2
+1,pc-leak-usb,1.0,0.0,1.0,1.0,0.0,1.0,1.0,7
+1,pc-leak-usb-renamed,1.0,0.0,1.0,1.0,0.0,1.0,1.0,4
+1,pc-leak-web,1.0,1.0,0.0,1.0,1.0,1.0,1.0,4
+1,pc-leak-zip-web,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1

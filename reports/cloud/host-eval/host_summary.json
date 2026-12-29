@@ -1,0 +1,25 @@
+{
+  "episodes": 99,
+  "leaks": 27,
+  "fitted on": "host-base",
+  "sensor records": 126,
+  "sensor records not readable": 12,
+  "downloads matched to computers": 87,
+  "web uploads": 16,
+  "actions without an event": 0,
+  "rules fired": {
+    "H1": 14,
+    "H2": 10,
+    "H3": 6,
+    "R6": 8
+  },
+  "network rules fired": {
+    "R1": 6,
+    "R2": 3,
+    "R3": 2,
+    "R4": 7,
+    "R5": 5
+  },
+  "anomaly flags": 1,
+  "evaluated": "2026-12-28T16:41:42+00:00"
+}

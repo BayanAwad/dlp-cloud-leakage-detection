@@ -1,0 +1,16 @@
+kind,label,actions,alerted,alert_rate
+leak-internal-stage,1,18,13,0.722
+leak-night-bulk,1,20,20,1.0
+leak-night-link,1,8,8,1.0
+leak-office-link,1,8,8,1.0
+edit-doc,0,2,0,0.0
+link-public-doc,0,4,0,0.0
+new-doc,0,3,0,0.0
+read-confidential,0,8,8,1.0
+read-doc,0,8,0,0.0
+rename-doc,0,3,0,0.0
+send-conf-partner,0,1,1,1.0
+send-report-partner,0,4,0,0.0
+share-confidential,0,4,2,0.5
+share-doc,0,3,0,0.0
+temp-file,0,2,0,0.0

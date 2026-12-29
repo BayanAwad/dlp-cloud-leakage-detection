@@ -1,0 +1,16 @@
+label,kind,tree,network,combined,both agree,episodes
+1,leak-internal-stage,1.0,1.0,1.0,1.0,6
+1,leak-night-bulk,1.0,1.0,1.0,1.0,5
+1,leak-night-link,1.0,1.0,1.0,1.0,4
+1,leak-office-link,1.0,0.75,1.0,0.75,4
+0,edit-doc,0.0,0.0,0.0,0.0,2
+0,link-public-doc,0.0,0.5,0.5,0.0,4
+0,new-doc,0.0,0.0,0.0,0.0,3
+0,read-confidential,1.0,0.0,1.0,0.0,8
+0,read-doc,0.0,0.5,0.5,0.0,8
+0,rename-doc,0.0,0.0,0.0,0.0,3
+0,send-conf-partner,1.0,0.0,1.0,0.0,1
+0,send-report-partner,0.0,0.5,0.5,0.0,4
+0,share-confidential,0.5,0.0,0.5,0.0,4
+0,share-doc,0.0,0.0,0.0,0.0,3
+0,temp-file,0.0,0.0,0.0,0.0,1

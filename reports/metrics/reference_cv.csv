@@ -1,0 +1,2 @@
+model,ap,f1,recall,precision,acc,bacc,f1_std
+"Reference tree (entropy, depth 3)",0.4431,0.2218,0.1509,0.5279,0.6913,0.5431,0.0826

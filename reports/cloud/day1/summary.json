@@ -1,0 +1,33 @@
+{
+  "run": "day1",
+  "actions labelled": 433,
+  "actions without an event (not in the log)": 0,
+  "sent to review": 0,
+  "scored actions": 433,
+  "true leak actions scored": 165,
+  "recall": 0.9212,
+  "precision": 0.7958,
+  "alert rate": 0.4411,
+  "TP": 152,
+  "FP": 39,
+  "FN": 13,
+  "TN": 229,
+  "event lag s (median / p95)": [
+    2.6,
+    12.0
+  ],
+  "scoring ms (median)": 3.44,
+  "compare: Kaggle test set (final tree)": {
+    "recall": 0.8272,
+    "precision": 0.5065,
+    "alert_rate": 0.508
+  },
+  "compare: article (reported)": {
+    "accuracy": 0.708,
+    "recall": 0.315
+  },
+  "episodes: leak episodes caught": 0.973,
+  "episodes: normal episodes with an alert": 0.1585,
+  "shares only: recall": 0.8919,
+  "shares only: precision": 0.8354
+}

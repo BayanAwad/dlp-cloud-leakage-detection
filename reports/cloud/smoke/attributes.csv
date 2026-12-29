@@ -1,0 +1,12 @@
+attribute,filled,values seen
+authority,100.0%,"intern, lead technician, manager, senior manager, staff"
+through_pwd,100.0%,"0, 1"
+through_pin,100.0%,"0, 1"
+through_mfa,100.0%,"0, 1"
+operation,100.0%,"move, read, write"
+data_modification,100.0%,"0, 1"
+confidential_data_access,100.0%,"0, 1"
+confidential_file_transfer,100.0%,"0, 1"
+external_destination,100.0%,"external, internal"
+data_sensitivity,100.0%,"high, low, medium"
+hour,100.0%,11

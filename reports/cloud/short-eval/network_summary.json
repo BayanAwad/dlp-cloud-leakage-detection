@@ -1,0 +1,40 @@
+{
+  "tree": {
+    "leak episodes caught": "19/19",
+    "recall": 1.0,
+    "precision": 0.633,
+    "normal episodes alerted": "11/41"
+  },
+  "network": {
+    "leak episodes caught": "18/19",
+    "recall": 0.947,
+    "precision": 0.692,
+    "normal episodes alerted": "8/41"
+  },
+  "combined": {
+    "leak episodes caught": "19/19",
+    "recall": 1.0,
+    "precision": 0.5,
+    "normal episodes alerted": "19/41"
+  },
+  "both agree": {
+    "leak episodes caught": "18/19",
+    "recall": 0.947,
+    "precision": 1.0,
+    "normal episodes alerted": "0/41"
+  },
+  "setup": {
+    "fitted on": "short-base",
+    "transfers scored": 73,
+    "to outside addresses": 33,
+    "network alerts": 30,
+    "rules fired": {
+      "R1": 21,
+      "R2": 16,
+      "R3": 16,
+      "R4": 0,
+      "R5": 20
+    },
+    "anomaly flags": 6
+  }
+}

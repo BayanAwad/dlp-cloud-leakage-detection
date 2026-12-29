@@ -1,0 +1,12 @@
+attack,recall before,recall after,recall drop,caught events evaded
+change Through_pwd,0.8272,0.7811,0.0461,0.0558
+change Through_pin,0.8272,0.7843,0.0429,0.0518
+change Through_MFA,0.8272,0.8123,0.0149,0.0181
+change File Operation,0.8272,0.7424,0.0848,0.1025
+change hour,0.8272,0.4274,0.3998,0.4833
+change External Destination,0.8272,0.5599,0.2673,0.3231
+"best single change (login, operation, hour)",0.8272,0.3579,0.4693,0.5673
+"best single change (any, incl. destination)",0.8272,0.2485,0.5788,0.6996
+scenario: act in working hours (09-17),0.8272,0.4294,0.3979,0.481
+scenario: send to an internal destination,0.8272,0.6528,0.1744,0.2108
+scenario: working hours + internal destination,0.8272,0.1965,0.6307,0.7625

@@ -1,0 +1,35 @@
+time,pc,path,rules,why
+1798475275.5712957,pc-senior-manager-01,/home/work/Documents/host-eval-e3-archive.zip,['H3'],confidential content packed into a zip
+1798475297.7923121,pc-lead-technician-02,/home/work/Documents/host-eval-e6-archive.zip,['H3'],confidential content packed into a zip
+1798475313.3439574,pc-lead-technician-01,/home/work/Documents/host-eval-e8-archive.zip,['H3'],confidential content packed into a zip
+1798475348.1388175,pc-intern-01,/media/usb/host-eval-conf-1-intern-01.txt,['H1'],confidential content written to a removable drive
+1798475372.77368,pc-senior-manager-02,/home/work/Documents/host-eval-e17-notes.txt,['H2'],confidential content saved under another name
+1798475372.7780786,pc-senior-manager-02,/media/usb/host-eval-e17-notes.txt,"['H1', 'H2']","confidential content written to a removable drive, confidential content saved under another name"
+1798475400.0320191,pc-intern-01,/home/work/Documents/host-eval-e21-archive.zip,['H3'],confidential content packed into a zip
+1798475458.563707,pc-intern-02,/media/usb/host-eval-conf-2-intern-02.txt,['H1'],confidential content written to a removable drive
+1798475465.5080028,pc-lead-technician-02,/media/usb/host-eval-conf-1-lead-technician-02.txt,['H1'],confidential content written to a removable drive
+1798475508.7127213,pc-senior-manager-02,/media/usb/host-eval-conf-2-senior-manager-02.txt,['H1'],confidential content written to a removable drive
+1798475516.9147918,pc-senior-manager-02,/home/work/Documents/host-eval-e35-archive.zip,['H3'],confidential content packed into a zip
+1798475539.2959154,pc-intern-01,/home/work/Documents/host-eval-e38-version2.txt,['H2'],confidential content saved under another name
+1798475546.0221038,pc-manager-01,/media/usb/host-eval-conf-1-manager-01.txt,['H1'],confidential content written to a removable drive
+1798475631.1826034,pc-manager-02,/media/usb/host-eval-conf-2-manager-02.txt,['H1'],confidential content written to a removable drive
+1798475672.7529807,pc-manager-01,/media/usb/host-eval-conf-2-manager-01.txt,['H1'],confidential content written to a removable drive
+1798475741.1309586,pc-manager-02,/media/usb/host-eval-conf-1-manager-02.txt,['H1'],confidential content written to a removable drive
+1798475748.7450073,pc-senior-manager-01,/home/work/Documents/host-eval-e62-notes.txt,['H2'],confidential content saved under another name
+1798475748.7488081,pc-senior-manager-01,/media/usb/host-eval-e62-notes.txt,"['H1', 'H2']","confidential content written to a removable drive, confidential content saved under another name"
+1798475771.4858649,pc-intern-01,/home/work/Documents/host-eval-e65-notes.txt,['H2'],confidential content saved under another name
+1798475771.4896,pc-intern-01,/media/usb/host-eval-e65-notes.txt,"['H1', 'H2']","confidential content written to a removable drive, confidential content saved under another name"
+1798475847.2073538,pc-manager-02,/home/work/Documents/host-eval-e73-notes.txt,['H2'],confidential content saved under another name
+1798475847.2105305,pc-manager-02,/media/usb/host-eval-e73-notes.txt,"['H1', 'H2']","confidential content written to a removable drive, confidential content saved under another name"
+1798475984.0891297,pc-lead-technician-01,/media/usb/host-eval-conf-1-lead-technician-01.txt,['H1'],confidential content written to a removable drive
+1798475991.0790274,pc-staff-01,/home/work/Documents/host-eval-e85-files.zip,['H3'],confidential content packed into a zip
+1798476062.1424713,pc-intern-02,/media/usb/host-eval-conf-1-intern-02.txt,['H1'],confidential content written to a removable drive
+1798476098.0399623,pc-senior-manager-01,/home/work/Documents/host-eval-e99-version2.txt,['H2'],confidential content saved under another name
+1798475333.264,pc-staff-01,/host-eval-conf-2-staff-01.txt,['R6'],large upload from a computer to an unapproved outside site
+1798475444.958,pc-senior-manager-02,/host-eval-report-senior-manager-02.txt,['R6'],large upload from a computer to an unapproved outside site
+1798475728.946,pc-staff-01,/host-eval-conf-1-staff-01.txt,['R6'],large upload from a computer to an unapproved outside site
+1798475798.501,pc-staff-02,/host-eval-report-staff-02.txt,['R6'],large upload from a computer to an unapproved outside site
+1798475897.828,pc-senior-manager-01,/host-eval-conf-1-senior-manager-01.txt,['R6'],large upload from a computer to an unapproved outside site
+1798475919.265,pc-lead-technician-01,/host-eval-report-lead-technician-01.txt,['R6'],large upload from a computer to an unapproved outside site
+1798475991.091,pc-staff-01,/host-eval-e85-files.zip,['R6'],large upload from a computer to an unapproved outside site
+1798476083.836,pc-staff-01,/host-eval-conf-1-staff-01.txt,['R6'],large upload from a computer to an unapproved outside site
