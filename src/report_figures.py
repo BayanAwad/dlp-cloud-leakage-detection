@@ -443,8 +443,8 @@ def hosts():
     save(fig, 'hosts')
 
 
-def pilot():
-    m = pd.read_csv(ROOT / 'reports/cloud/host-eval/host_metrics.csv', index_col=0)
+def three_detectors(run, name):
+    m = pd.read_csv(ROOT / f'reports/cloud/{run}/host_metrics.csv', index_col=0)
     keys = [('server', 'Server\n(tree)'), ('network', 'Network'), ('computers', 'Computers'),
             ('server and network', 'Server and\nnetwork'), ('at least two of three', 'At least two\nof three')]
     fig, ax = plt.subplots(figsize=(7.2, 2.9), layout='constrained')
@@ -460,12 +460,20 @@ def pilot():
     ax.yaxis.set_major_formatter(PercentFormatter(1))
     h, l = ax.get_legend_handles_labels()
     fig.legend(h, l, loc='outside lower center', ncols=2, frameon=False, fontsize=8)
-    save(fig, 'pilot')
+    save(fig, name)
+
+
+def pilot():
+    three_detectors('host-eval', 'pilot')
+
+
+def longtest():
+    three_detectors('long-eval', 'longtest')
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for f in (topology, flow_office, flow_outside, evidence, evasion, latency, day1, network, hosts, pilot,
+    for f in (topology, flow_office, flow_outside, evidence, evasion, latency, day1, network, hosts, pilot, longtest,
               solution, flow_ceiling, flow_connector, flow_network, flow_computers):
         f()
     print('wrote', OUT)

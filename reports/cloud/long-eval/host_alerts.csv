@@ -1,0 +1,84 @@
+time,pc,path,rules,why
+1798582427.0916975,pc-intern-01,/home/work/Documents/long-eval-e288-archive.zip,['H3'],confidential content packed into a zip
+1798586252.1235373,pc-manager-02,/home/work/Documents/long-eval-e310-version2.txt,['H2'],confidential content saved under another name
+1798587787.4337995,pc-staff-02,/media/usb/long-eval-conf-2-staff-02.txt,['H1'],confidential content written to a removable drive
+1798590131.1684172,pc-intern-02,/home/work/Documents/long-eval-e213-version2.txt,['H2'],confidential content saved under another name
+1798597094.2030256,pc-manager-01,/home/work/Documents/long-eval-e266-files.zip,['H3'],confidential content packed into a zip
+1798611499.4937174,pc-intern-01,/home/work/Documents/long-eval-e104-version2.txt,['H2'],confidential content saved under another name
+1798611560.2717464,pc-intern-02,/home/work/Documents/long-eval-e150-version2.txt,['H2'],confidential content saved under another name
+1798612333.005215,pc-senior-manager-01,/home/work/Documents/long-eval-e247-version2.txt,['H2'],confidential content saved under another name
+1798612865.0109196,pc-intern-02,/media/usb/long-eval-conf-2-intern-02.txt,['H1'],confidential content written to a removable drive
+1798612916.7963457,pc-senior-manager-02,/home/work/Documents/long-eval-e174-files.zip,['H3'],confidential content packed into a zip
+1798613119.097641,pc-staff-01,/home/work/Documents/long-eval-e8-archive.zip,['H3'],confidential content packed into a zip
+1798613287.18252,pc-lead-technician-01,/home/work/Documents/long-eval-e62-notes.txt,['H2'],confidential content saved under another name
+1798613287.1873465,pc-lead-technician-01,/media/usb/long-eval-e62-notes.txt,"['H1', 'H2']","confidential content written to a removable drive, confidential content saved under another name"
+1798614259.5932686,pc-manager-02,/home/work/Documents/long-eval-e6-archive.zip,['H3'],confidential content packed into a zip
+1798614607.0712137,pc-lead-technician-02,/media/usb/long-eval-conf-1-lead-technician-02.txt,['H1'],confidential content written to a removable drive
+1798615466.8056972,pc-intern-01,/home/work/Documents/long-eval-e101-archive.zip,['H3'],confidential content packed into a zip
+1798617543.3339963,pc-senior-manager-02,/home/work/Documents/long-eval-e38-version2.txt,['H2'],confidential content saved under another name
+1798617572.619423,pc-intern-01,/home/work/Documents/long-eval-e210-version2.txt,['H2'],confidential content saved under another name
+1798618462.6011395,pc-staff-02,/media/usb/long-eval-conf-2-staff-02.txt,['H1'],confidential content written to a removable drive
+1798618579.7514207,pc-lead-technician-01,/media/usb/long-eval-conf-1-lead-technician-01.txt,['H1'],confidential content written to a removable drive
+1798618602.9676254,pc-senior-manager-01,/home/work/Documents/long-eval-e65-notes.txt,['H2'],confidential content saved under another name
+1798618602.9722207,pc-senior-manager-01,/media/usb/long-eval-e65-notes.txt,"['H1', 'H2']","confidential content written to a removable drive, confidential content saved under another name"
+1798619357.4795632,pc-intern-01,/media/usb/long-eval-conf-1-intern-01.txt,['H1'],confidential content written to a removable drive
+1798619678.3036404,pc-manager-01,/media/usb/long-eval-conf-1-manager-01.txt,['H1'],confidential content written to a removable drive
+1798619958.013941,pc-manager-01,/media/usb/long-eval-conf-1-manager-01.txt,['H1'],confidential content written to a removable drive
+1798623025.2816577,pc-senior-manager-01,/media/usb/long-eval-conf-1-senior-manager-01.txt,['H1'],confidential content written to a removable drive
+1798623042.7929084,pc-senior-manager-02,/media/usb/long-eval-conf-2-senior-manager-02.txt,['H1'],confidential content written to a removable drive
+1798623983.4290888,pc-intern-01,/media/usb/long-eval-conf-2-intern-01.txt,['H1'],confidential content written to a removable drive
+1798625252.0421662,pc-staff-02,/media/usb/long-eval-conf-1-staff-02.txt,['H1'],confidential content written to a removable drive
+1798625578.7582846,pc-senior-manager-02,/media/usb/long-eval-conf-1-senior-manager-02.txt,['H1'],confidential content written to a removable drive
+1798626920.252195,pc-intern-02,/media/usb/long-eval-conf-1-intern-02.txt,['H1'],confidential content written to a removable drive
+1798628219.4183247,pc-lead-technician-01,/media/usb/long-eval-conf-2-lead-technician-01.txt,['H1'],confidential content written to a removable drive
+1798628580.018245,pc-intern-02,/media/usb/long-eval-conf-1-intern-02.txt,['H1'],confidential content written to a removable drive
+1798628673.4464972,pc-senior-manager-01,/home/work/Documents/long-eval-e249-notes.txt,['H2'],confidential content saved under another name
+1798628673.450876,pc-senior-manager-01,/media/usb/long-eval-e249-notes.txt,"['H1', 'H2']","confidential content written to a removable drive, confidential content saved under another name"
+1798629362.450454,pc-lead-technician-01,/home/work/Documents/long-eval-e143-files.zip,['H3'],confidential content packed into a zip
+1798629578.002037,pc-senior-manager-01,/home/work/Documents/long-eval-e318-version2.txt,['H2'],confidential content saved under another name
+1798630811.4065318,pc-staff-02,/home/work/Documents/long-eval-e17-notes.txt,['H2'],confidential content saved under another name
+1798630811.4109166,pc-staff-02,/media/usb/long-eval-e17-notes.txt,"['H1', 'H2']","confidential content written to a removable drive, confidential content saved under another name"
+1798631255.6632822,pc-manager-02,/media/usb/long-eval-conf-1-manager-02.txt,['H1'],confidential content written to a removable drive
+1798631331.6849356,pc-lead-technician-01,/home/work/Documents/long-eval-e148-notes.txt,['H2'],confidential content saved under another name
+1798631331.6885178,pc-lead-technician-01,/media/usb/long-eval-e148-notes.txt,"['H1', 'H2']","confidential content written to a removable drive, confidential content saved under another name"
+1798631454.533346,pc-staff-01,/home/work/Documents/long-eval-e99-version2.txt,['H2'],confidential content saved under another name
+1798632268.09409,pc-lead-technician-01,/home/work/Documents/long-eval-e21-archive.zip,['H3'],confidential content packed into a zip
+1798632367.0182593,pc-intern-01,/media/usb/long-eval-conf-1-intern-01.txt,['H1'],confidential content written to a removable drive
+1798632466.0303206,pc-staff-02,/media/usb/long-eval-conf-1-staff-02.txt,['H1'],confidential content written to a removable drive
+1798632474.7150464,pc-lead-technician-01,/media/usb/long-eval-conf-1-lead-technician-01.txt,['H1'],confidential content written to a removable drive
+1798632899.8409214,pc-intern-02,/home/work/Documents/long-eval-e35-archive.zip,['H3'],confidential content packed into a zip
+1798633261.927822,pc-intern-02,/home/work/Documents/long-eval-e73-notes.txt,['H2'],confidential content saved under another name
+1798633261.9379885,pc-intern-02,/media/usb/long-eval-e73-notes.txt,"['H1', 'H2']","confidential content written to a removable drive, confidential content saved under another name"
+1798633330.2093368,pc-manager-01,/media/usb/long-eval-conf-1-manager-01.txt,['H1'],confidential content written to a removable drive
+1798633917.2122278,pc-manager-02,/home/work/Documents/long-eval-e158-version2.txt,['H2'],confidential content saved under another name
+1798633966.488066,pc-lead-technician-02,/home/work/Documents/long-eval-e176-archive.zip,['H3'],confidential content packed into a zip
+1798636153.5782654,pc-manager-01,/home/work/Documents/long-eval-e203-archive.zip,['H3'],confidential content packed into a zip
+1798636179.01183,pc-manager-01,/home/work/Documents/long-eval-e3-archive.zip,['H3'],confidential content packed into a zip
+1798637027.8320289,pc-manager-01,/media/usb/long-eval-conf-2-manager-01.txt,['H1'],confidential content written to a removable drive
+1798637927.5342095,pc-manager-02,/home/work/Documents/long-eval-e165-notes.txt,['H2'],confidential content saved under another name
+1798637927.5397325,pc-manager-02,/media/usb/long-eval-e165-notes.txt,"['H1', 'H2']","confidential content written to a removable drive, confidential content saved under another name"
+1798638753.5770628,pc-intern-01,/home/work/Documents/long-eval-e131-notes.txt,['H2'],confidential content saved under another name
+1798638753.5814073,pc-intern-01,/media/usb/long-eval-e131-notes.txt,"['H1', 'H2']","confidential content written to a removable drive, confidential content saved under another name"
+1798638968.2600486,pc-staff-02,/home/work/Documents/long-eval-e301-version2.txt,['H2'],confidential content saved under another name
+1798640180.83684,pc-staff-01,/home/work/Documents/long-eval-e193-version2.txt,['H2'],confidential content saved under another name
+1798640439.2389007,pc-staff-01,/home/work/Documents/long-eval-e85-files.zip,['H3'],confidential content packed into a zip
+1798642741.5961075,pc-manager-01,/media/usb/long-eval-conf-2-manager-01.txt,['H1'],confidential content written to a removable drive
+1798646392.593597,pc-manager-02,/home/work/Documents/long-eval-e312-files.zip,['H3'],confidential content packed into a zip
+1798597094.22,pc-manager-01,/long-eval-e266-files.zip,['R6'],large upload from a computer to an unapproved outside site
+1798599904.537,pc-manager-02,/long-eval-conf-2-manager-02.txt,['R6'],large upload from a computer to an unapproved outside site
+1798611917.533,pc-senior-manager-02,/long-eval-conf-1-senior-manager-02.txt,['R6'],large upload from a computer to an unapproved outside site
+1798612916.811,pc-senior-manager-02,/long-eval-e174-files.zip,['R6'],large upload from a computer to an unapproved outside site
+1798617335.649,pc-intern-02,/long-eval-conf-2-intern-02.txt,['R6'],large upload from a computer to an unapproved outside site
+1798617987.442,pc-staff-02,/long-eval-conf-1-staff-02.txt,['R6'],large upload from a computer to an unapproved outside site
+1798620049.987,pc-intern-01,/long-eval-report-intern-01.txt,['R6'],large upload from a computer to an unapproved outside site
+1798620571.289,pc-lead-technician-02,/long-eval-report-lead-technician-02.txt,['R6'],large upload from a computer to an unapproved outside site
+1798625211.268,pc-intern-02,/long-eval-conf-1-intern-02.txt,['R6'],large upload from a computer to an unapproved outside site
+1798629362.472,pc-lead-technician-01,/long-eval-e143-files.zip,['R6'],large upload from a computer to an unapproved outside site
+1798633616.184,pc-lead-technician-01,/long-eval-conf-1-lead-technician-01.txt,['R6'],large upload from a computer to an unapproved outside site
+1798633655.888,pc-senior-manager-01,/long-eval-conf-2-senior-manager-01.txt,['R6'],large upload from a computer to an unapproved outside site
+1798635715.045,pc-staff-01,/long-eval-report-staff-01.txt,['R6'],large upload from a computer to an unapproved outside site
+1798637476.563,pc-staff-01,/long-eval-report-staff-01.txt,['R6'],large upload from a computer to an unapproved outside site
+1798640439.27,pc-staff-01,/long-eval-e85-files.zip,['R6'],large upload from a computer to an unapproved outside site
+1798642531.242,pc-manager-01,/long-eval-report-manager-01.txt,['R6'],large upload from a computer to an unapproved outside site
+1798646392.637,pc-manager-02,/long-eval-e312-files.zip,['R6'],large upload from a computer to an unapproved outside site
+1798665476.305,pc-senior-manager-02,/long-eval-report-senior-manager-02.txt,['R6'],large upload from a computer to an unapproved outside site

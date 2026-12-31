@@ -1,0 +1,25 @@
+{
+  "episodes": 320,
+  "leaks": 81,
+  "fitted on": "long-base",
+  "sensor records": 304,
+  "sensor records not readable": 28,
+  "downloads matched to computers": 253,
+  "web uploads": 40,
+  "actions without an event": 0,
+  "rules fired": {
+    "H1": 31,
+    "H2": 28,
+    "H3": 14,
+    "R6": 18
+  },
+  "network rules fired": {
+    "R1": 39,
+    "R2": 14,
+    "R3": 2,
+    "R4": 21,
+    "R5": 21
+  },
+  "anomaly flags": 19,
+  "evaluated": "2026-12-31T06:23:30+00:00"
+}

@@ -82,3 +82,29 @@ How to read it:
 
 Reproduce: `scenario_hosts.py`, `connector.py`, then `hostdetect.py eval --run host-eval`;
 tables in `reports/cloud/host-eval/`.
+
+---
+
+# Result of the long test (runs `long-base` and `long-eval`, 2026-12-28 to 2026-12-31)
+
+Day 1 (`long-base`, seed 7): 320 normal episodes over 24 hours, used only to fit the network
+side (236 transfers, 34 to outside addresses). Day 2 (`long-eval`, seed 42): 320 episodes over
+24 hours, 81 of them leaks, evaluated once. Rules, limits and tree unchanged since the pilot.
+
+| Detector | Leaks caught | False alarms | Recall | Precision | F1 | MCC |
+|---|---|---|---|---|---|---|
+| Server (tree) | 73/81 | 83/239 | 0.901 | 0.468 | 0.616 | 0.482 |
+| Network | 47/81 | 8/239 | 0.580 | 0.855 | 0.691 | 0.630 |
+| Computers | 27/81 | 30/239 | 0.333 | 0.474 | 0.391 | 0.236 |
+| Server and network agree | 46/81 | 1/239 | 0.568 | 0.979 | 0.719 | 0.692 |
+| At least two of the three | 65/81 | 26/239 | 0.802 | 0.714 | 0.756 | 0.669 |
+
+- "At least two" has the best F1, "server and network" the best MCC and precision.
+- All 19 leaks gained by adding the computers are USB copies; the price is 25 more false alarms.
+- Missed by "at least two": 6 excerpts, 6 leaks opened from the approved partner's address, 3 USB
+  copies and 1 web upload that the tree did not flag.
+- Network rule R1 alone catches 33 leaks without a false alarm, because the scenario never sends a
+  confidential file to an unknown receiver in normal work.
+
+Reproduce: `hostdetect.py fit --run long-base`, then `hostdetect.py eval --run long-eval`;
+tables in `reports/cloud/long-eval/`.

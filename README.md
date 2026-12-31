@@ -21,21 +21,21 @@ The report is the main deliverable of this project. It contains:
 | **Chapter 1: Theoretical Study** | Cloud storage and data leakage, threat model and MITRE ATT&CK mapping, data loss prevention, decision trees, imbalanced learning, evaluation metrics, methodological data leakage, and the path from model to cloud service |
 | **Chapter 2: Preparing the Work Environment** | Software, dataset, cloud laboratory, simulated employee computers, test procedure |
 | **Chapter 3: The Proposed Solution** | Block diagrams and flowcharts of the training, the scoring service, and the server, network and computer detectors |
-| **Chapter 4: Results and Comparisons** | Dataset results, 24-hour run, network tests, pilot with employee computers, limitations |
+| **Chapter 4: Results and Comparisons** | Dataset results, 24-hour run, network tests, pilot with employee computers, long test over day and night, limitations |
 
 ### Key results (held-out test set, 9,900 events)
 
 | Model | Leakage recall | Precision | F1 | PR-AUC | MCC |
 |---|---|---|---|---|---|
 | Always "normal" (baseline) | 0.000 | – | 0.000 | 0.311 | 0.000 |
-| Reference tree (Harahap & Hasibuan, 2025) | 0.101 | 0.550 | 0.171 | 0.452 | 0.127 |
+| Reference tree (Harahap & Hasibuan, 2025) | 0.101 | 0.549 | 0.171 | 0.452 | 0.127 |
 | **Our final tree (θ\* = 0.416)** | **0.827** | 0.506 | **0.628** | **0.609** | **0.429** |
 
 Our interpretable decision tree detects about **8 times more leakage events** than the reference model, evaluated with a leakage-safe procedure in which the test set is used only once. Even against the article’s tree read with integer codes (as its published splits imply), which reaches recall 0.298 on the same test set, the final tree catches about **2.8 times** as many leakage events.
 
 The price is a high alert rate: about half of all test events raise an alert. No model can exceed an accuracy of 0.743 with the article's nine attributes, or 0.779 with External Destination.
 
-### Cloud laboratory (Seminar 2, preliminary)
+### Cloud laboratory (Seminar 2)
 
 The unchanged tree was connected to a real Nextcloud server with ten simulated users. A network detector and a computer detector were added later.
 
@@ -45,6 +45,8 @@ The unchanged tree was connected to a real Nextcloud server with ten simulated u
 | Quick test | Tree + network | 18 of 19 | 4 of 81 | 0.878 |
 | Live test | Tree + network | 18 of 19 | 0 of 41 | 0.973 |
 | Pilot with employee computers | Two of three detectors | 22 of 27 | 13 of 72 | 0.710 |
+| Long test, day and night | Tree + network | 46 of 81 | 1 of 239 | 0.719 |
+| **Long test, day and night** | **Two of three detectors** | **65 of 81** | **26 of 239** | **0.756** |
 
 The scenarios were written by the project team, the numbers are small, and all machines are containers on one PC. The leaks are labelled test cases with generated files; no real data or people are involved.
 
